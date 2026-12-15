@@ -1826,6 +1826,10 @@ namespace SDViOS.Loader
                 }
                 VirtualKeyboardManager.Update();
 
+                // Tractor PoC: idempotent init + per-frame tick after input, before plat.Tick
+                TractorPocProbe.Initialize();
+                TractorPocProbe.OnTick();
+
                 // 2. Introspect gameView and game state on tick 0
                 if (_directTickCount == 0)
                 {
